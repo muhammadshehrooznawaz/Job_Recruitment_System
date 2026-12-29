@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Skills | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
@@ -16,17 +18,17 @@
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html" class="active">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}" class="active">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
     </aside>
@@ -46,23 +48,34 @@
 
             <h2>All Skills</h2>
 
+            <p>Total Skills: {{ skills|length }}</p>
+
             <table>
                 <thead>
                     <tr>
                         <th>Skill ID</th>
                         <th>Skill Name</th>
+                        <th>Total Applicants</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr><td>1</td><td>Python</td></tr>
-                    <tr><td>2</td><td>SQL</td></tr>
-                    <tr><td>3</td><td>Microsoft Excel</td></tr>
-                    <tr><td>4</td><td>Data Analysis</td></tr>
-                    <tr><td>5</td><td>Communication</td></tr>
-                    <tr><td>6</td><td>Database Management</td></tr>
-                    <tr><td>7</td><td>Machine Learning</td></tr>
-                    <tr><td>8</td><td>Graphic Design</td></tr>
+
+                    {% for skill in skills %}
+                    <tr>
+                        <td>{{ skill.skill_id }}</td>
+
+                        <td>{{ skill.skill_name }}</td>
+
+                        <td>{{ skill.total_applicants }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No skills found in the database.</td>
+                    </tr>
+                    {% endfor %}
+
                 </tbody>
             </table>
 

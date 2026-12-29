@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobPortal | Find Your Career</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header style="background:#173b75;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
+
+    <h2>JobPortal</h2>
+
+    <nav style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="{{ url_for('home') }}" style="color:white;">Home</a>
+        <a href="{{ url_for('jobs') }}" style="color:white;">Jobs</a>
+        <a href="{{ url_for('companies') }}" style="color:white;">Companies</a>
+        <a href="{{ url_for('login') }}" style="color:white;">Login</a>
+        <a href="{{ url_for('signup') }}" style="color:white;">Register</a>
+    </nav>
+
+</header>
+
+<main style="min-height:65vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 20px;">
+
+    <div style="max-width:750px;">
+
+        <h1 style="font-size:clamp(32px,5vw,52px);color:#173b75;margin-bottom:18px;">
+            Find Your Dream Job
+        </h1>
+
+        <p style="font-size:18px;color:#68758a;margin-bottom:28px;">
+            Connect with companies, explore job opportunities,
+            and take the next step in your career.
+        </p>
+
+        <a href="{{ url_for('jobs') }}" class="btn btn-primary">
+            Explore Jobs
+        </a>
+
+        <a href="{{ url_for('signup') }}" class="btn btn-secondary">
+            Create Account
+        </a>
+
+    </div>
+
+</main>
+
+<footer style="background:#173b75;color:white;text-align:center;padding:22px;">
+    JobPortal | Job Recruitment Management System
+</footer>
+
+</body>
+</html>

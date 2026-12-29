@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Jobs | JobPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>JobPortal</h2>
+        <a href="{{ url_for('company_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('company_jobs') }}">Manage Jobs</a>
+        <a href="{{ url_for('company_applications') }}">Applications</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-heading">
+            <h1>My Posted Jobs</h1>
+            <p>View the jobs associated with your company.</p>
+        </div>
+
+        <section class="panel">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Salary</th>
+                            <th>Deadline</th>
+                            <th>Applications</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for job in jobs %}
+                        <tr>
+                            <td>{{ job.job_title }}</td>
+                            <td>{{ job.job_type or '-' }}</td>
+                            <td>{{ job.location or '-' }}</td>
+                            <td>{{ job.salary if job.salary is not none else '-' }}</td>
+                            <td>{{ job.application_deadline or '-' }}</td>
+                            <td>{{ job.application_count }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">You have not posted any jobs.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

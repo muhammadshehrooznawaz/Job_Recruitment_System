@@ -1,72 +1,134 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Applications | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="dashboard">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html" class="active">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}" class="active">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div>
                 <h1>Applications</h1>
                 <p>Track and manage job applications</p>
             </div>
 
             <div class="admin-profile">Admin</div>
+
         </header>
 
+
+        <!-- APPLICATIONS TABLE -->
         <section class="table-section">
 
             <h2>All Applications</h2>
 
+            <p>
+                Total Applications:
+                <strong>{{ applications|length }}</strong>
+            </p>
+
             <table>
+
                 <thead>
                     <tr>
                         <th>Application ID</th>
                         <th>Applicant ID</th>
+                        <th>Applicant Name</th>
                         <th>Job ID</th>
+                        <th>Job Title</th>
+                        <th>Company</th>
                         <th>Application Date</th>
                         <th>Status</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr><td>1</td><td>1</td><td>1</td><td>15 Sep 2026</td><td>Pending</td></tr>
-                    <tr><td>2</td><td>1</td><td>4</td><td>16 Sep 2026</td><td>Shortlisted</td></tr>
-                    <tr><td>3</td><td>2</td><td>2</td><td>17 Sep 2026</td><td>Shortlisted</td></tr>
-                    <tr><td>4</td><td>2</td><td>5</td><td>18 Sep 2026</td><td>Pending</td></tr>
-                    <tr><td>5</td><td>3</td><td>3</td><td>19 Sep 2026</td><td>Rejected</td></tr>
-                    <tr><td>6</td><td>4</td><td>5</td><td>20 Sep 2026</td><td>Pending</td></tr>
-                    <tr><td>7</td><td>5</td><td>1</td><td>21 Sep 2026</td><td>Shortlisted</td></tr>
-                    <tr><td>8</td><td>5</td><td>4</td><td>22 Sep 2026</td><td>Pending</td></tr>
+
+                    {% for application in applications %}
+
+                    <tr>
+
+                        <td>{{ application.application_id }}</td>
+
+                        <td>{{ application.applicant_id }}</td>
+
+                        <td>
+                            {{ application.full_name or 'Not Available' }}
+                        </td>
+
+                        <td>{{ application.job_id }}</td>
+
+                        <td>
+                            {{ application.job_title or 'Not Available' }}
+                        </td>
+
+                        <td>
+                            {{ application.company_name or 'Not Available' }}
+                        </td>
+
+                        <td>
+                            {% if application.application_date %}
+                                {{ application.application_date.strftime('%d %b %Y') }}
+                            {% else %}
+                                Not Available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ application.status or 'Pending' }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8">
+                            No applications found in the database.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
                 </tbody>
+
             </table>
 
         </section>

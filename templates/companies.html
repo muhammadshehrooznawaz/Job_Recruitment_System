@@ -1,52 +1,71 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Companies | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="dashboard">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html" class="active">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}" class="active">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div>
                 <h1>Companies</h1>
                 <p>Manage registered companies</p>
             </div>
 
             <div class="admin-profile">Admin</div>
+
         </header>
 
+
+        <!-- COMPANIES TABLE -->
         <section class="table-section">
 
             <h2>All Companies</h2>
 
+            <p>
+                Total Registered Companies:
+                <strong>{{ companies|length }}</strong>
+            </p>
+
             <table>
+
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -55,55 +74,50 @@
                         <th>Location</th>
                         <th>Email</th>
                         <th>Phone</th>
+                        <th>Total Jobs</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Tech Solutions</td>
-                        <td>Information Technology</td>
-                        <td>Lahore</td>
-                        <td>info@techsolutions.com</td>
-                        <td>0421234567</td>
-                    </tr>
+
+                    {% for company in companies %}
 
                     <tr>
-                        <td>2</td>
-                        <td>DataSoft Pakistan</td>
-                        <td>Software Development</td>
-                        <td>Islamabad</td>
-                        <td>info@datasoft.com</td>
-                        <td>0511234567</td>
+                        <td>{{ company.company_id }}</td>
+
+                        <td>{{ company.company_name }}</td>
+
+                        <td>
+                            {{ company.industry or 'Not Provided' }}
+                        </td>
+
+                        <td>
+                            {{ company.location or 'Not Provided' }}
+                        </td>
+
+                        <td>
+                            {{ company.email or 'Not Provided' }}
+                        </td>
+
+                        <td>
+                            {{ company.phone or 'Not Provided' }}
+                        </td>
+
+                        <td>{{ company.total_jobs }}</td>
                     </tr>
 
-                    <tr>
-                        <td>3</td>
-                        <td>PakTech Systems</td>
-                        <td>Technology</td>
-                        <td>Karachi</td>
-                        <td>info@paktech.com</td>
-                        <td>0211234567</td>
-                    </tr>
+                    {% else %}
 
                     <tr>
-                        <td>4</td>
-                        <td>Digital Works</td>
-                        <td>Digital Services</td>
-                        <td>Lahore</td>
-                        <td>info@digitalworks.com</td>
-                        <td>0427654321</td>
+                        <td colspan="7">
+                            No companies found in the database.
+                        </td>
                     </tr>
 
-                    <tr>
-                        <td>5</td>
-                        <td>Future Analytics</td>
-                        <td>Data Science</td>
-                        <td>Islamabad</td>
-                        <td>info@futureanalytics.com</td>
-                        <td>0517654321</td>
-                    </tr>
+                    {% endfor %}
+
                 </tbody>
+
             </table>
 
         </section>

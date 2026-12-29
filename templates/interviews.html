@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interviews | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
@@ -16,17 +17,17 @@
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html" class="active">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}" class="active">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
     </aside>
@@ -46,11 +47,16 @@
 
             <h2>All Interviews</h2>
 
+            <p>Total Interviews: {{ interviews|length }}</p>
+
             <table>
                 <thead>
                     <tr>
                         <th>Interview ID</th>
                         <th>Application ID</th>
+                        <th>Applicant</th>
+                        <th>Job Title</th>
+                        <th>Company</th>
                         <th>Interview Date</th>
                         <th>Status</th>
                         <th>Remarks</th>
@@ -58,29 +64,48 @@
                 </thead>
 
                 <tbody>
+
+                    {% for interview in interviews %}
                     <tr>
-                        <td>1</td>
-                        <td>2</td>
-                        <td>25 Sep 2026</td>
-                        <td>Scheduled</td>
-                        <td>Technical Interview</td>
+                        <td>{{ interview.interview_id }}</td>
+
+                        <td>{{ interview.application_id }}</td>
+
+                        <td>
+                            {{ interview.full_name or 'Not Available' }}
+                        </td>
+
+                        <td>
+                            {{ interview.job_title or 'Not Available' }}
+                        </td>
+
+                        <td>
+                            {{ interview.company_name or 'Not Available' }}
+                        </td>
+
+                        <td>
+                            {% if interview.interview_date %}
+                                {{ interview.interview_date.strftime('%d %b %Y') }}
+                            {% else %}
+                                Not Scheduled
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ interview.interview_status or 'Pending' }}
+                        </td>
+
+                        <td>
+                            {{ interview.remarks or 'No Remarks' }}
+                        </td>
                     </tr>
 
+                    {% else %}
                     <tr>
-                        <td>2</td>
-                        <td>3</td>
-                        <td>26 Sep 2026</td>
-                        <td>Completed</td>
-                        <td>Good Performance</td>
+                        <td colspan="8">No interviews found in the database.</td>
                     </tr>
+                    {% endfor %}
 
-                    <tr>
-                        <td>3</td>
-                        <td>7</td>
-                        <td>28 Sep 2026</td>
-                        <td>Scheduled</td>
-                        <td>Initial Interview</td>
-                    </tr>
                 </tbody>
             </table>
 

@@ -5,9 +5,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Dashboard | Job Recruitment System</title>
 
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
@@ -20,17 +21,17 @@
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html" class="active">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
 
@@ -58,64 +59,74 @@
 
             <div class="stat-card">
                 <h3>Total Applicants</h3>
-                <p>05</p>
+                <p>{{ total_applicants }}</p>
             </div>
 
             <div class="stat-card">
                 <h3>Total Companies</h3>
-                <p>05</p>
+                <p>{{ total_companies }}</p>
             </div>
 
             <div class="stat-card">
                 <h3>Total Jobs</h3>
-                <p>05</p>
+                <p>{{ total_jobs }}</p>
             </div>
 
             <div class="stat-card">
                 <h3>Total Applications</h3>
-                <p>08</p>
+                <p>{{ total_applications }}</p>
             </div>
 
         </section>
 
-        <!-- Recent Applications -->
+        <!-- Recent Jobs -->
         <section class="table-section">
 
-            <h2>Recent Applications</h2>
+            <h2>Recent Jobs</h2>
 
             <table>
 
                 <thead>
                     <tr>
-                        <th>Applicant Name</th>
+                        <th>Job ID</th>
                         <th>Job Title</th>
-                        <th>Application Date</th>
-                        <th>Status</th>
+                        <th>Company</th>
+                        <th>Job Type</th>
+                        <th>Location</th>
+                        <th>Salary (PKR)</th>
                     </tr>
                 </thead>
 
                 <tbody>
 
+                    {% for job in recent_jobs %}
                     <tr>
-                        <td>Muhammad Shehrooz Nawaz</td>
-                        <td>Data Analyst</td>
-                        <td>15 Sep 2026</td>
-                        <td>Pending</td>
+
+                        <td>{{ job.job_id }}</td>
+
+                        <td>{{ job.job_title }}</td>
+
+                        <td>{{ job.company_name or 'Not Available' }}</td>
+
+                        <td>{{ job.job_type or 'Not Specified' }}</td>
+
+                        <td>{{ job.location or 'Not Specified' }}</td>
+
+                        <td>
+                            {% if job.salary is not none %}
+                                {{ "{:,.0f}".format(job.salary) }}
+                            {% else %}
+                                Not Specified
+                            {% endif %}
+                        </td>
+
                     </tr>
 
+                    {% else %}
                     <tr>
-                        <td>Ali Ahmed</td>
-                        <td>Python Developer</td>
-                        <td>17 Sep 2026</td>
-                        <td>Shortlisted</td>
+                        <td colspan="6">No jobs found in the database.</td>
                     </tr>
-
-                    <tr>
-                        <td>Hamza Khan</td>
-                        <td>Database Intern</td>
-                        <td>19 Sep 2026</td>
-                        <td>Rejected</td>
-                    </tr>
+                    {% endfor %}
 
                 </tbody>
 

@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Jobs | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
@@ -16,17 +18,17 @@
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html" class="active">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}" class="active">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
     </aside>
@@ -46,69 +48,69 @@
 
             <h2>All Job Listings</h2>
 
+            <p>Total Jobs: {{ jobs|length }}</p>
+
             <table>
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th>Job ID</th>
                         <th>Job Title</th>
-                        <th>Company ID</th>
+                        <th>Company</th>
                         <th>Job Type</th>
                         <th>Location</th>
                         <th>Salary (PKR)</th>
+                        <th>Posted Date</th>
                         <th>Deadline</th>
                     </tr>
                 </thead>
 
                 <tbody>
+
+                    {% for job in jobs %}
                     <tr>
-                        <td>1</td>
-                        <td>Data Analyst</td>
-                        <td>1</td>
-                        <td>Full-time</td>
-                        <td>Lahore</td>
-                        <td>80,000</td>
-                        <td>01 Oct 2026</td>
+
+                        <td>{{ job.job_id }}</td>
+
+                        <td>{{ job.job_title }}</td>
+
+                        <td>{{ job.company_name or 'Not Available' }}</td>
+
+                        <td>{{ job.job_type or 'Not Specified' }}</td>
+
+                        <td>{{ job.location or 'Not Specified' }}</td>
+
+                        <td>
+                            {% if job.salary is not none %}
+                                {{ "{:,.0f}".format(job.salary) }}
+                            {% else %}
+                                Not Specified
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if job.posted_date %}
+                                {{ job.posted_date.strftime('%d %b %Y') }}
+                            {% else %}
+                                Not Available
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if job.application_deadline %}
+                                {{ job.application_deadline.strftime('%d %b %Y') }}
+                            {% else %}
+                                No Deadline
+                            {% endif %}
+                        </td>
+
                     </tr>
 
+                    {% else %}
                     <tr>
-                        <td>2</td>
-                        <td>Python Developer</td>
-                        <td>2</td>
-                        <td>Full-time</td>
-                        <td>Islamabad</td>
-                        <td>100,000</td>
-                        <td>03 Oct 2026</td>
+                        <td colspan="8">No jobs found in the database.</td>
                     </tr>
+                    {% endfor %}
 
-                    <tr>
-                        <td>3</td>
-                        <td>Database Intern</td>
-                        <td>3</td>
-                        <td>Internship</td>
-                        <td>Karachi</td>
-                        <td>30,000</td>
-                        <td>05 Oct 2026</td>
-                    </tr>
-
-                    <tr>
-                        <td>4</td>
-                        <td>Junior Data Scientist</td>
-                        <td>4</td>
-                        <td>Full-time</td>
-                        <td>Lahore</td>
-                        <td>90,000</td>
-                        <td>07 Oct 2026</td>
-                    </tr>
-
-                    <tr>
-                        <td>5</td>
-                        <td>SQL Developer</td>
-                        <td>5</td>
-                        <td>Part-time</td>
-                        <td>Islamabad</td>
-                        <td>70,000</td>
-                        <td>10 Oct 2026</td>
-                    </tr>
                 </tbody>
             </table>
 

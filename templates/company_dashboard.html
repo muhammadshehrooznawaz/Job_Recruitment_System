@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard | JobPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>JobPortal</h2>
+        <a href="{{ url_for('company_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('company_jobs') }}">Manage Jobs</a>
+        <a href="{{ url_for('company_applications') }}">Applications</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <h1>Welcome, {{ company.company_name }}!</h1>
+            <p>Manage your recruitment activities.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Posted Jobs</h3>
+                <h2>{{ total_jobs }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Received Applications</h3>
+                <h2>{{ total_applications }}</h2>
+            </div>
+
+        </div>
+
+        <section class="panel">
+            <h2>Your Recent Jobs</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Applications</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for job in company_jobs %}
+                        <tr>
+                            <td>{{ job.job_title }}</td>
+                            <td>{{ job.job_type or 'Not specified' }}</td>
+                            <td>{{ job.location or 'Not specified' }}</td>
+                            <td>{{ job.application_count }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No jobs posted yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Interviews | JobPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>JobPortal</h2>
+        <a href="{{ url_for('applicant_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">Browse Jobs</a>
+        <a href="{{ url_for('my_applications') }}">My Applications</a>
+        <a href="{{ url_for('my_interviews') }}">My Interviews</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-heading">
+            <h1>My Interviews</h1>
+            <p>View your scheduled interviews.</p>
+        </div>
+
+        <section class="panel">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job</th>
+                            <th>Company</th>
+                            <th>Interview Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in interviews %}
+                        <tr>
+                            <td>{{ item.job_title }}</td>
+                            <td>{{ item.company_name }}</td>
+                            <td>{{ item.interview_date or 'Not scheduled' }}</td>
+                            <td>{{ item.interview_status or 'Pending' }}</td>
+                            <td>{{ item.remarks or '-' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No interviews scheduled.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

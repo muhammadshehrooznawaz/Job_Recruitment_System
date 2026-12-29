@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Received Applications | JobPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>JobPortal</h2>
+        <a href="{{ url_for('company_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('company_jobs') }}">Manage Jobs</a>
+        <a href="{{ url_for('company_applications') }}">Applications</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-heading">
+            <h1>Received Applications</h1>
+            <p>Review applications submitted for your jobs.</p>
+        </div>
+
+        <section class="panel">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Job</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in applications %}
+                        <tr>
+                            <td>{{ item.full_name }}</td>
+                            <td>{{ item.email }}</td>
+                            <td>{{ item.phone or '-' }}</td>
+                            <td>{{ item.job_title }}</td>
+                            <td>{{ item.application_date }}</td>
+                            <td>{{ item.status or 'Pending' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">No applications received.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

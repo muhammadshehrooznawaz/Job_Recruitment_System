@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Dashboard | JobPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>JobPortal</h2>
+        <a href="{{ url_for('applicant_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('jobs') }}">Browse Jobs</a>
+        <a href="{{ url_for('my_applications') }}">My Applications</a>
+        <a href="{{ url_for('my_interviews') }}">My Interviews</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <h1>Welcome, {{ session.get('full_name') }}!</h1>
+            <p>Manage your applications and career opportunities.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <h2>{{ total_applications }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Shortlisted</h3>
+                <h2>{{ shortlisted }}</h2>
+            </div>
+
+        </div>
+
+        <section class="panel">
+            <h2>Recent Applications</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Job</th>
+                            <th>Company</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in recent_applications %}
+                        <tr>
+                            <td>{{ item.job_title }}</td>
+                            <td>{{ item.company_name }}</td>
+                            <td>{{ item.application_date }}</td>
+                            <td>{{ item.status or 'Pending' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4">No applications found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

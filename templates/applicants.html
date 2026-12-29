@@ -1,103 +1,132 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Applicants | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="dashboard">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html" class="active">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}" class="active">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html">Settings</a>
+            <a href="{{ url_for('settings') }}">Settings</a>
             <a href="#">Logout</a>
         </div>
+
     </aside>
 
+
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div>
                 <h1>Applicants</h1>
                 <p>Manage all registered job applicants</p>
             </div>
 
             <div class="admin-profile">Admin</div>
+
         </header>
 
+
+        <!-- APPLICANTS TABLE -->
         <section class="table-section">
 
             <h2>All Applicants</h2>
 
+            <p>
+                Total Registered Applicants:
+                <strong>{{ applicants|length }}</strong>
+            </p>
+
             <table>
+
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Full Name</th>
                         <th>Email</th>
+                        <th>Phone</th>
                         <th>Education</th>
                         <th>Experience</th>
+                        <th>Total Applications</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Muhammad Shehrooz Nawaz</td>
-                        <td>shehrooz@example.com</td>
-                        <td>BS Data Science</td>
-                        <td>1 Year</td>
-                    </tr>
+
+                    {% for applicant in applicants %}
 
                     <tr>
-                        <td>2</td>
-                        <td>Ali Ahmed</td>
-                        <td>ali@example.com</td>
-                        <td>BS Computer Science</td>
-                        <td>2 Years</td>
+
+                        <td>{{ applicant.applicant_id }}</td>
+
+                        <td>{{ applicant.full_name }}</td>
+
+                        <td>{{ applicant.email }}</td>
+
+                        <td>
+                            {{ applicant.phone or 'Not Provided' }}
+                        </td>
+
+                        <td>
+                            {{ applicant.education or 'Not Provided' }}
+                        </td>
+
+                        <td>
+                            {% if applicant.experience_years is not none %}
+                                {{ applicant.experience_years }}
+                                {% if applicant.experience_years == 1 %}
+                                    Year
+                                {% else %}
+                                    Years
+                                {% endif %}
+                            {% else %}
+                                Not Provided
+                            {% endif %}
+                        </td>
+
+                        <td>{{ applicant.total_applications }}</td>
+
                     </tr>
 
-                    <tr>
-                        <td>3</td>
-                        <td>Hamza Khan</td>
-                        <td>hamza@example.com</td>
-                        <td>BS Software Engineering</td>
-                        <td>1 Year</td>
-                    </tr>
+                    {% else %}
 
                     <tr>
-                        <td>4</td>
-                        <td>Usman Raza</td>
-                        <td>usman@example.com</td>
-                        <td>BS Information Technology</td>
-                        <td>3 Years</td>
+                        <td colspan="7">
+                            No applicants found in the database.
+                        </td>
                     </tr>
 
-                    <tr>
-                        <td>5</td>
-                        <td>Ahmed Hassan</td>
-                        <td>ahmed@example.com</td>
-                        <td>BS Data Science</td>
-                        <td>2 Years</td>
-                    </tr>
+                    {% endfor %}
+
                 </tbody>
+
             </table>
 
         </section>

@@ -1,53 +1,64 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Settings | Job Recruitment System</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="dashboard">
 
+    <!-- Sidebar -->
     <aside class="sidebar">
+
         <h2>JobPortal</h2>
 
         <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="applicants.html">Applicants</a>
-            <a href="companies.html">Companies</a>
-            <a href="jobs.html">Jobs</a>
-            <a href="applications.html">Applications</a>
-            <a href="interviews.html">Interviews</a>
-            <a href="skills.html">Skills</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('applicants') }}">Applicants</a>
+            <a href="{{ url_for('companies') }}">Companies</a>
+            <a href="{{ url_for('jobs') }}">Jobs</a>
+            <a href="{{ url_for('applications') }}">Applications</a>
+            <a href="{{ url_for('interviews') }}">Interviews</a>
+            <a href="{{ url_for('skills') }}">Skills</a>
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="settings.html" class="active">Settings</a>
+            <a href="{{ url_for('settings') }}" class="active">Settings</a>
             <a href="#">Logout</a>
         </div>
+
     </aside>
 
+    <!-- Main Content -->
     <main class="main-content">
 
         <header class="topbar">
+
             <div>
                 <h1>Settings</h1>
                 <p>System information and administration settings</p>
             </div>
 
             <div class="admin-profile">Admin</div>
+
         </header>
 
+        <!-- System Information -->
         <section class="table-section">
 
             <h2>System Information</h2>
 
             <table>
                 <tbody>
+
                     <tr>
                         <th>System Name</th>
                         <td>Job Recruitment Management System</td>
@@ -60,12 +71,17 @@
 
                     <tr>
                         <th>Frontend</th>
-                        <td>HTML and CSS</td>
+                        <td>HTML, CSS and JavaScript</td>
                     </tr>
 
                     <tr>
                         <th>Backend</th>
-                        <td>Python Flask (Integration Pending)</td>
+                        <td>Python Flask</td>
+                    </tr>
+
+                    <tr>
+                        <th>Database Integration</th>
+                        <td>Connected</td>
                     </tr>
 
                     <tr>
@@ -77,8 +93,27 @@
                         <th>Access Level</th>
                         <td>Administrator</td>
                     </tr>
+
+                    <tr>
+                        <th>System Status</th>
+                        <td>Operational</td>
+                    </tr>
+
                 </tbody>
             </table>
+
+        </section>
+
+        <!-- Project Information -->
+        <section class="table-section">
+
+            <h2>Project Information</h2>
+
+            <p>
+                Job Recruitment Management System is designed to manage
+                applicants, companies, job listings, applications,
+                interviews and applicant skills.
+            </p>
 
         </section>
 
